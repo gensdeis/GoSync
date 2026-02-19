@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="400" viewBox="0 0 800 400">
+  <!-- Styles -->
+  <style>
+    .state { fill: #ffffff; stroke: #333; stroke-width: 2; rx: 15; ry: 15; }
+    .start-end { fill: #333; stroke: none; }
+    .text { font-family: Arial, sans-serif; font-size: 14px; text-anchor: middle; dominant-baseline: middle; fill: #333; font-weight: bold; }
+    .arrow { stroke: #333; stroke-width: 2; marker-end: url(#arrowhead); fill: none; }
+    .label { font-family: Arial, sans-serif; font-size: 11px; fill: #666; text-anchor: middle; background-color: white; }
+  </style>
+  
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#333" />
+    </marker>
+  </defs>
+
+  <!-- White Background -->
+  <rect width="100%" height="100%" fill="white" />
+
+  <!-- Title -->
+  <text x="400" y="30" font-family="Arial, sans-serif" font-size="24" font-weight="bold" text-anchor="middle">Job State Machine Flow</text>
+
+  <!-- Start Node -->
+  <circle cx="50" cy="200" r="10" class="start-end" />
+  <text x="50" y="230" class="label">Start (Job Created)</text>
+
+  <!-- Pending -->
+  <rect x="120" y="175" width="100" height="50" class="state" />
+  <text x="170" y="200" class="text">PENDING</text>
+
+  <!-- Processing -->
+  <rect x="320" y="175" width="120" height="50" class="state" style="stroke: #007bff; stroke-width: 3;" />
+  <text x="380" y="200" class="text" fill="#007bff">PROCESSING</text>
+
+  <!-- Success -->
+  <rect x="550" y="100" width="100" height="50" class="state" style="stroke: #28a745;" />
+  <text x="600" y="125" class="text" fill="#28a745">SUCCESS</text>
+
+  <!-- Failed -->
+  <rect x="550" y="250" width="100" height="50" class="state" style="stroke: #dc3545;" />
+  <text x="600" y="275" class="text" fill="#dc3545">FAILED</text>
+
+  <!-- Retrying -->
+  <rect x="320" y="320" width="100" height="50" class="state" style="stroke: #ffc107;" />
+  <text x="370" y="345" class="text" fill="#ffc107">RETRYING</text>
+
+  <!-- Dead -->
+  <rect x="680" y="250" width="80" height="50" class="state" style="stroke: #343a40; fill: #f8f9fa" />
+  <text x="720" y="275" class="text" fill="#343a40">DEAD</text>
+
+  <!-- Transitions -->
+  <!-- Start -> Pending -->
+  <line x1="60" y1="200" x2="120" y2="200" class="arrow" />
+
+  <!-- Pending -> Processing -->
+  <line x1="220" y1="200" x2="320" y2="200" class="arrow" />
+  <text x="270" y="190" class="label">Dequeued</text>
+
+  <!-- Processing -> Success -->
+  <path d="M 440 200 Q 480 200 480 150 L 480 125 L 550 125" class="arrow" />
+  <text x="500" y="140" class="label">Completed</text>
+
+  <!-- Processing -> Failed -->
+  <path d="M 440 200 Q 480 200 480 250 L 480 275 L 550 275" class="arrow" />
+  <text x="500" y="260" class="label">Error</text>
+
+  <!-- Failed -> Retrying -->
+  <path d="M 600 300 L 600 345 L 420 345" class="arrow" />
+  <text x="510" y="335" class="label">Count &lt; Max</text>
+
+  <!-- Retrying -> Processing (Loop back) -->
+  <path d="M 320 345 L 280 345 L 280 225 L 320 225" class="arrow" />
+  <text x="260" y="290" class="label" style="text-anchor: end;">Re-enqueue</text>
+
+  <!-- Failed -> Dead -->
+  <line x1="650" y1="275" x2="680" y2="275" class="arrow" />
+  <text x="665" y="265" class="label" style="font-size: 10px;">Count &gt;= Max</text>
+
+  <!-- Success -> End -->
+  <circle cx="700" cy="125" r="10" class="start-end" />
+  <line x1="650" y1="125" x2="690" y2="125" class="arrow" />
+
+  <!-- Dead -> End -->
+  <circle cx="790" cy="275" r="10" class="start-end" />
+  <line x1="760" y1="275" x2="780" y2="275" class="arrow" />
+
+</svg>

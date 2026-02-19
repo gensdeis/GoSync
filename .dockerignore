@@ -1,0 +1,7 @@
+# .dockerignore
+.git
+.gitignore
+LICENSE
+README.md
+Implementation_Planning_Guide.md
+deploy/
